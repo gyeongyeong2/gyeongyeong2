@@ -32,7 +32,8 @@ python -m venv .venv
 | --- | --- | --- |
 | Edit text | `README.md` | `python scripts/check_readme.py` |
 | Change a colour, font size or spacing | `scripts/brand.py` | `python scripts/build_assets.py` and `python scripts/update_activity.py --offline` |
-| Add or remove a Tech Stack tool | `TECH` in `build_assets.py`, plus `SLUGS` in `vendor_icons.py` for a Simple Icons logo | `python scripts/vendor_icons.py`, `python scripts/build_assets.py`, then add the `<img>` to the table |
+| Add or remove a Tech Stack tool | `TECH` in `build_assets.py`, plus `SLUGS` in `vendor_icons.py` for a Simple Icons logo. The logo takes its Simple Icons colour; add a `LOGO_FILLS` entry only for a multi-colour logo or one too dark for the navy tile | `python scripts/vendor_icons.py`, `python scripts/build_assets.py`, then add the `<img>` to the table |
+| Change a Tech Stack logo's colours | `LOGO_FILLS` (brand logos) or `custom_glyphs` (original pictograms) in `build_assets.py` | `python scripts/build_assets.py` |
 | Add a project | A `thumb_*` function in `build_assets.py` and a card in `README.md` | `python scripts/build_assets.py` |
 | Refresh the activity graphic now | none | `python scripts/update_activity.py`, or run the workflow by hand |
 

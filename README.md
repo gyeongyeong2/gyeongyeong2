@@ -7,8 +7,7 @@
 <h1 align="center">The Development Lab</h1>
 
 <p align="center">
-  <b>Real estate development, finance and research, with AI tools built to trace figures back to their sources.</b><br />
-  <sub>Seoul, Korea &nbsp;·&nbsp; M.S. in Real Estate, Konkuk University (expected Feb 2027) &nbsp;·&nbsp; B.S. in Urban Engineering</sub>
+  <b>Real estate development, finance and research, with AI tools built to trace figures back to their sources.</b>
 </p>
 
 <p align="center">
@@ -28,7 +27,7 @@
 </picture>
 </h2>
 
-I work where **real estate development**, **real estate finance**, **research** and **AI-assisted automation** meet. With a degree in urban engineering and graduate study in real estate, I turn that work into tools that other people can check.
+I work where **real estate development**, **real estate finance**, **research** and **AI-assisted automation** meet, and I turn that work into tools that other people can check.
 
 - **Development:** feasibility and demand–benefit analysis, planning and permitting, and the dated cash flows of a project from land to settlement.
 - **Capital:** project financing (PF), interest reserves and guarantees, which my simulator models to the won, and REIT disclosures traced to their sources.

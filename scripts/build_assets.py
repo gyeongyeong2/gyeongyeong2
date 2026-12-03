@@ -14,6 +14,10 @@ from __future__ import annotations
 
 import json
 
+from fontTools.pens.recordingPen import RecordingPen
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.svgLib.path import parse_path
+
 from brand import ENGINE, MODES, PALETTES, ROOT, TILE, Doc, check_mark, fmt
 
 DATA = ROOT / "scripts" / "data"
@@ -138,9 +142,15 @@ def expertise_icon(slug, title, icon, mode):
 # Tech Stack tiles (one variant for both themes)
 # ---------------------------------------------------------------------------
 def custom_glyphs():
-    """Glyphs drawn for tools without an icon in Simple Icons (24x24 grid)."""
-    ivory = TILE["logo"]
-    sky = TILE["accent"]
+    """Glyphs drawn for tools without an icon in Simple Icons (24x24 grid).
+
+    They are not official logos, so they take the profile's own colours rather than
+    brand colours: ivory plus the dark-theme sky, blue, green and sand, which are tuned
+    for a navy ground.
+    """
+    dark = PALETTES["dark"]
+    ivory, sky = TILE["logo"], TILE["accent"]
+    blue, green, sand = dark["accent"], dark["green"], dark["sand"]
 
     def line(width=1.7, color=ivory, opacity=None):
         extra = f' stroke-opacity="{opacity}"' if opacity is not None else ""
@@ -149,61 +159,122 @@ def custom_glyphs():
 
     return {
         "excel": (
-            f'<rect x="2.5" y="3.5" width="19" height="17" rx="2.4" {line()}/>'
-            f'<path d="M2.5 8.6H21.5M2.5 13.4H21.5M8.6 3.5V20.5M15 3.5V20.5" {line(1.3)}/>'
-            f'<path d="M2.5 8.6V5.9a2.4 2.4 0 0 1 2.4-2.4h14.2a2.4 2.4 0 0 1 2.4 2.4v2.7Z" fill="{ivory}"/>'
-            f'<rect x="9.4" y="9.4" width="4.8" height="3.2" rx=".6" fill="{sky}"/>'
+            f'<rect x="2.5" y="3.5" width="19" height="17" rx="2.4" {line(color=green)}/>'
+            f'<path d="M2.5 8.6H21.5M2.5 13.4H21.5M8.6 3.5V20.5M15 3.5V20.5" {line(1.3, green)}/>'
+            f'<path d="M2.5 8.6V5.9a2.4 2.4 0 0 1 2.4-2.4h14.2a2.4 2.4 0 0 1 2.4 2.4v2.7Z" fill="{green}"/>'
+            f'<rect x="9.4" y="9.4" width="4.8" height="3.2" rx=".6" fill="{ivory}"/>'
         ),
         "financial-modeling": (
             f'<path d="M2.5 21H21.5" {line()}/>'
-            f'<rect x="3.5" y="12" width="3.6" height="9" rx=".8" fill="{ivory}"/>'
-            f'<rect x="8.3" y="7" width="3.6" height="5" rx=".8" fill="{ivory}"/>'
-            f'<rect x="13.1" y="7" width="3.6" height="4" rx=".8" fill="{ivory}" fill-opacity=".55"/>'
-            f'<rect x="17.9" y="11" width="3.6" height="10" rx=".8" fill="{sky}"/>'
+            f'<rect x="3.5" y="12" width="3.6" height="9" rx=".8" fill="{sky}"/>'
+            f'<rect x="8.3" y="7" width="3.6" height="5" rx=".8" fill="{green}"/>'
+            f'<rect x="13.1" y="7" width="3.6" height="4" rx=".8" fill="{sand}"/>'
+            f'<rect x="17.9" y="11" width="3.6" height="10" rx=".8" fill="{ivory}"/>'
             f'<path d="M7.1 12H8.3M11.9 7H13.1M16.7 11H17.9" {line(1)}/>'
-            f'<path d="M3 4.5h3M4.5 3v3" {line(1.3)}/>'
+            f'<path d="M3 4.5h3M4.5 3v3" {line(1.3, green)}/>'
         ),
         "dart": (
-            f'<path d="M5 2.8h9l5 5v13.4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3.8a1 1 0 0 1 1-1z" {line()}/>'
-            f'<path d="M14 2.8v5h5" {line()}/>'
+            f'<path d="M5 2.8h9l5 5v13.4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3.8a1 1 0 0 1 1-1z" {line(color=sky)}/>'
+            f'<path d="M14 2.8v5h5" {line(color=sky)}/>'
             f'<path d="M7.5 11h7M7.5 14h4" {line(1.4)}/>'
-            f'<circle cx="15.2" cy="16.6" r="3.2" fill="{TILE["bottom"]}" stroke="{sky}" stroke-width="1.7"/>'
-            f'<path d="M17.6 19l2.7 2.7" {line(1.9, sky)}/>'
+            f'<circle cx="15.2" cy="16.6" r="3.2" fill="{TILE["bottom"]}" stroke="{sand}" stroke-width="1.7"/>'
+            f'<path d="M17.6 19l2.7 2.7" {line(1.9, sand)}/>'
         ),
         "econometrics": (
             f'<path d="M3 3.5V20.5H21" {line()}/>'
-            f'<path d="M5.5 17.5L20 6.5L20 10.3L5.5 19.6Z" fill="{sky}" fill-opacity=".35"/>'
-            f'<path d="M5.5 18.6L20 8.4" {line(1.7, sky)}/>'
-            + "".join(f'<circle cx="{x}" cy="{y}" r="1.25" fill="{ivory}"/>'
+            f'<path d="M5.5 17.5L20 6.5L20 10.3L5.5 19.6Z" fill="{sand}" fill-opacity=".3"/>'
+            f'<path d="M5.5 18.6L20 8.4" {line(1.7, sand)}/>'
+            + "".join(f'<circle cx="{x}" cy="{y}" r="1.25" fill="{sky}"/>'
                       for x, y in [(6.8, 15.6), (8.6, 18.4), (10.6, 14.2), (12.4, 15.9), (14.3, 11.4),
                                    (16.1, 13.2), (18.2, 8.9), (19.4, 11.6)])
         ),
         "gephi": (
             f'<path d="M6 6.5L12 12M18.5 5.5L12 12M12 12L5.5 18M12 12L18.5 17.5M6 6.5L18.5 5.5M5.5 18L18.5 17.5" '
-            f'{line(1.3, opacity=0.75)}/>'
+            f'{line(1.3, opacity=0.6)}/>'
             + "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>'
-                      for x, y, r, c in [(12, 12, 3.1, sky), (6, 6.5, 2.2, ivory), (18.5, 5.5, 2.4, ivory),
-                                         (5.5, 18, 2.4, ivory), (18.5, 17.5, 2.1, ivory)])
+                      for x, y, r, c in [(12, 12, 3.1, sand), (6, 6.5, 2.2, sky), (18.5, 5.5, 2.4, green),
+                                         (5.5, 18, 2.4, blue), (18.5, 17.5, 2.1, ivory)])
         ),
         "spatial-data": (
-            f'<path d="M12 3.4L21 8L12 12.6L3 8Z" fill="{ivory}"/>'
-            f'<path d="M3 12L12 16.6L21 12" {line()}/>'
-            f'<path d="M3 16L12 20.6L21 16" {line(opacity=0.6)}/>'
-            f'<circle cx="12" cy="8" r="1.7" fill="{sky}"/>'
+            f'<path d="M12 3.4L21 8L12 12.6L3 8Z" fill="{green}"/>'
+            f'<path d="M3 12L12 16.6L21 12" {line(color=sky)}/>'
+            f'<path d="M3 16L12 20.6L21 16" {line(color=blue, opacity=0.8)}/>'
+            f'<circle cx="12" cy="8" r="1.7" fill="{sand}"/>'
         ),
         "vscode": (
-            f'<rect x="2.5" y="4" width="19" height="16" rx="2.4" {line()}/>'
-            f'<path d="M2.5 8H21.5" {line(1.3)}/>'
+            f'<rect x="2.5" y="4" width="19" height="16" rx="2.4" {line(color=blue)}/>'
+            f'<path d="M2.5 8H21.5" {line(1.3, blue)}/>'
             f'<circle cx="5.2" cy="6" r=".75" fill="{ivory}"/><circle cx="7.6" cy="6" r=".75" fill="{ivory}"/>'
             f'<path d="M9.2 11.2L6.8 13.8L9.2 16.4M14.8 11.2L17.2 13.8L14.8 16.4" {line(1.8, sky)}/>'
             f'<path d="M12.9 10.6L11.1 17" {line(1.5)}/>'
         ),
         "codex": (
             f'<rect x="2.5" y="4" width="19" height="16" rx="3" {line()}/>'
-            f'<path d="M6.6 9.6L10 12.2L6.6 14.8" {line(2)}/>'
-            f'<path d="M11.8 15.4H17" {line(2, sky)}/>'
+            f'<path d="M6.6 9.6L10 12.2L6.6 14.8" {line(2, green)}/>'
+            f'<path d="M11.8 15.4H17" {line(2, green)}/>'
         ),
     }
+
+
+# Brand colours for Simple Icons marks on the navy tile. Marks not listed here are filled
+# with their Simple Icons hex. Listed marks follow the colours of each project's published
+# logo, group by group (contour indices of the Simple Icons path):
+#   Python  blue and yellow gradients of python.org's logo
+#   pandas  the official mark for dark backgrounds: white bars, yellow and magenta squares
+#   NumPy   the two blues of the NumPy logomark
+#   SQLite  the blue square gradient of the SQLite logo; its dark feather is drawn white
+#   pytest  the four coloured bars and the grey crossbar of the pytest logo
+LOGO_FILLS = {
+    "python": [((0, 1), ("diagonal", "#5A9FD4", "#306998")), ((2, 3), ("diagonal", "#FFE873", "#FFD43B"))],
+    "pandas": [((0, 2, 3, 4, 6, 7), "#FFFFFF"), ((5,), "#FFCA00"), ((1,), "#E70488")],
+    "numpy": [((0, 1, 2, 3, 4, 5, 6, 7), "#4DABCF"), ((8,), "#4D77CF")],
+    "sqlite": [((1,), ("vertical", "#97D9F6", "#0F80CC")), ((0,), "#FFFFFF")],
+    "pytest": [((4,), "#696969"), ((0, 5), "#009FE3"), ((1, 6), "#C7D302"), ((2, 7), "#F07E16"),
+               ((3, 8), "#DF2815")],
+}
+
+
+def path_contours(d):
+    """Split SVG path data into contours with absolute coordinates."""
+    rec = RecordingPen()
+    parse_path(d, rec)
+    contours, current = [], []
+    for op, args in rec.value:
+        current.append((op, args))
+        if op in ("closePath", "endPath"):
+            contours.append(current)
+            current = []
+    if current:
+        contours.append(current)
+    return contours
+
+
+def contour_data(contours):
+    pen = SVGPathPen(None, ntos=lambda v: fmt(v, 3))
+    for contour in contours:
+        for op, args in contour:
+            getattr(pen, "closePath" if op == "endPath" else op)(*args)
+    return pen.getCommands()
+
+
+def brand_mark(doc, key, simple):
+    """Simple Icons mark in its brand colours, as SVG for the 24-unit grid."""
+    icon = simple[key]
+    plan = LOGO_FILLS.get(key)
+    if plan is None:
+        return f'<path d="{icon["path"]}" fill="#{icon["hex"]}"/>'
+    contours = path_contours(icon["path"])
+    used = sorted(i for group, _ in plan for i in group)
+    if used != list(range(len(contours))):
+        raise SystemExit(f"{key}: colour plan covers contours {used}, the path has {len(contours)}")
+    parts = []
+    for group, paint in plan:
+        if isinstance(paint, tuple):
+            direction, start, end = paint
+            x2, y2 = (1, 1) if direction == "diagonal" else (0, 1)
+            paint = doc.linear([(0, start, 1), (1, end, 1)], x2=x2, y2=y2)
+        parts.append(f'<path d="{contour_data([contours[i] for i in group])}" fill="{paint}"/>')
+    return "".join(parts)
 
 
 # file slug -> (accessible name, source, Simple Icons slug or custom glyph key)
@@ -243,17 +314,18 @@ def tech_tile(slug, name, source, key, simple, glyphs):
         f'<rect x="1.5" y="1.5" width="253" height="253" rx="54.5" fill="none" stroke="{TILE["border"]}" stroke-width="3"/>'
     )
     if source == "simple":
-        path = simple[key]["path"]
-        doc.add(f'<g transform="translate(60 60) scale(5.6667)"><path d="{path}" fill="{TILE["logo"]}"/></g>')
+        doc.add(f'<g transform="translate(60 60) scale(5.6667)">{brand_mark(doc, key, simple)}</g>')
     elif key in ("eviews", "stata"):
+        dark = PALETTES["dark"]
         text = "EV" if key == "eviews" else "st"
         size = 104 if key == "eviews" else 118
-        doc.text(text, 128, 150 if key == "eviews" else 148, size, 800, TILE["logo"], anchor="middle", tracking=-0.02)
+        ink = dark["sand"] if key == "eviews" else dark["accent"]
+        doc.text(text, 128, 150 if key == "eviews" else 148, size, 800, ink, anchor="middle", tracking=-0.02)
         if key == "eviews":
             doc.add(f'<path d="M72 186L100 172L126 180L156 160L184 166" fill="none" stroke="{TILE["accent"]}" '
                     f'stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>')
         else:
-            doc.add(f'<rect x="82" y="174" width="92" height="9" rx="4.5" fill="{TILE["accent"]}"/>')
+            doc.add(f'<rect x="82" y="174" width="92" height="9" rx="4.5" fill="{TILE["logo"]}"/>')
     else:
         doc.add(f'<g transform="translate(60 60) scale(5.6667)">{glyphs[key]}</g>')
     return doc.save(f"icons/stack/{slug}.svg")

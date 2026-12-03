@@ -28,7 +28,10 @@ Light values are sampled from the banner: the navy title, the blue "Lab", the sk
 | `border` | `#D7E2F0` | `#25365A` | Card border |
 | `rule` | `#C9D7EA` | `#34496F` | Hairlines and dividers |
 
-Tech Stack tiles use a single variant for both themes: navy gradient `#22385F` → `#172744`, border `#34507F`, ivory logo `#F3EEE4`, sky detail `#9CC0EC`.
+Tech Stack tiles use a single variant for both themes: navy gradient `#22385F` → `#172744` and border `#34507F`.
+
+- **Official logos** are drawn in their brand colours: the Simple Icons colour, or the project's published logo colours where the logo is multi-coloured or too dark for navy (Python, pandas, NumPy, SQLite, pytest). SQLite's dark feather is drawn white on the tile.
+- **Original pictograms** use the profile palette instead of brand colours: ivory `#F3EEE4`, sky `#9CC0EC` and the dark-theme `accent`, `green` and `sand`.
 
 ## Typography
 
@@ -76,7 +79,7 @@ The beacon on the activity tower pulses slowly (2.6 s). It is the only animation
 
 ## Third-party marks and licences
 
-- Tech Stack logos for Python, pandas, NumPy, SQLite, QGIS, AutoCAD, GitHub Actions, Qt, pytest, Claude and Google Gemini come from [Simple Icons](https://simpleicons.org) (path data CC0 1.0). They are vendored in `scripts/data/simple_icons.json` and drawn in a single ivory colour.
+- Tech Stack logos for Python, pandas, NumPy, SQLite, QGIS, AutoCAD, GitHub Actions, Qt, pytest, Claude and Google Gemini come from [Simple Icons](https://simpleicons.org) (path data CC0 1.0). They are vendored in `scripts/data/simple_icons.json` and drawn in their brand colours. The multi-colour fills follow the colours published with each logo: python.org's logo, pandas' mark for dark backgrounds, the NumPy logomark, the SQLite logo and the pytest logo.
 - The Git logo is by Jason Long and licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
-- Excel, EViews, Stata, Visual Studio Code, OpenAI Codex, Gephi and the method tiles are original pictograms drawn for this profile. They are not official logos.
+- Excel, EViews, Stata, Visual Studio Code, OpenAI Codex, Gephi and the method tiles are original pictograms drawn for this profile. They are not official logos and do not use brand colours.
 - All product names and logos are trademarks of their owners and are used only to name the tools in use.
