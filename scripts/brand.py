@@ -41,7 +41,6 @@ PALETTES = {
         "grid": "#E3EBF6",
         "rule": "#C9D7EA",
         "glow": "#FFF6DC",
-        "chip": "#3A69A8",       # filled status chip, 5.6:1 with white text
         "on_accent": "#FFFFFF",
     },
     "dark": {
@@ -62,7 +61,6 @@ PALETTES = {
         "grid": "#1A2945",
         "rule": "#34496F",
         "glow": "#FFF1C9",
-        "chip": "#7FAAE3",
         "on_accent": "#0E1728",
     },
 }
@@ -305,26 +303,3 @@ def check_mark(cx: float, cy: float, size: float, color: str, stroke: float = 2.
         f'L{fmt(cx + s * 0.66)} {fmt(cy - s * 0.46)}" fill="none" stroke="{color}" '
         f'stroke-width="{fmt(stroke)}" stroke-linecap="round" stroke-linejoin="round"/>'
     )
-
-
-def chip(doc: Doc, x: float, y: float, label: str, pal: dict, filled: bool, anchor: str = "start",
-         size: float = 11.0) -> float:
-    """Status pill. Filled = actual data/output, outlined = illustration."""
-    tracking = 0.16
-    text_w = ENGINE.measure(label, size, 700, tracking)
-    pad = size * 0.95
-    w = text_w + pad * 2
-    h = size * 2.2
-    if anchor == "end":
-        x -= w
-    if filled:
-        doc.add(f'<rect x="{fmt(x)}" y="{fmt(y)}" width="{fmt(w)}" height="{fmt(h)}" rx="{fmt(h / 2)}" fill="{pal["chip"]}"/>')
-        color = pal["on_accent"]
-    else:
-        doc.add(
-            f'<rect x="{fmt(x + 0.6)}" y="{fmt(y + 0.6)}" width="{fmt(w - 1.2)}" height="{fmt(h - 1.2)}" rx="{fmt(h / 2)}" '
-            f'fill="none" stroke="{pal["ink3"]}" stroke-width="1.2"/>'
-        )
-        color = pal["ink2"]
-    doc.text(label, x + pad, y + h / 2 + size * 0.36, size, 700, color, tracking=tracking)
-    return w

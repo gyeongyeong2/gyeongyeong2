@@ -22,7 +22,7 @@ import urllib.request
 from collections import OrderedDict
 from datetime import date, datetime, timedelta, timezone
 
-from brand import ASSETS, MODES, PALETTES, Doc, chip, fmt
+from brand import ASSETS, MODES, PALETTES, Doc, fmt
 
 LOGIN = os.environ.get("PROFILE_LOGIN", "gyeongyeong2")
 SNAPSHOT = ASSETS / "activity" / "contributions.json"
@@ -130,10 +130,7 @@ def render(data: dict, mode: str) -> str:
     )
     doc.add(f'<rect x="0.75" y="0.75" width="998.5" height="378.5" rx="18" fill="{pal["panel"]}" '
             f'stroke="{pal["border"]}" stroke-width="1.5"/>')
-    chip(doc, 32, 28, "LIVE DATA · PUBLIC CONTRIBUTIONS", pal, True, size=10.5)
-    doc.rich([(f"{st['total']:,}", 700, pal["ink"]), (" contributions in the last year", 600, pal["ink2"])], 32, 92, 24)
-    doc.text("Each building is one week. Height and lit windows follow that week's contributions; "
-             "empty weeks stay unbuilt lots.", 32, 117, 12.5, 500, pal["ink3"])
+    doc.rich([(f"{st['total']:,}", 700, pal["ink"]), (" contributions in the last year", 600, pal["ink2"])], 32, 72, 24)
     busiest_start, busiest_total = st["busiest"]
     figures = [
         (str(st["active"]), "active days"),
@@ -206,9 +203,7 @@ def render(data: dict, mode: str) -> str:
         label = str(month_day.year) if month_day.month == 1 else month_day.strftime("%b")
         doc.text(label, mx, ground + 34, 10.5, 700 if month_day.month == 1 else 500,
                  pal["ink2"] if month_day.month == 1 else pal["ink3"], anchor="middle")
-    legend = f"1 window = {per_window} contribution{'s' if per_window > 1 else ''}"
-    doc.text(f"{legend} · last 12 months · source: {data['source']} · updated {updated} (UTC) · refreshed daily by GitHub Actions",
-             32, 364, 10.5, 500, pal["ink3"])
+    doc.text(f"Last 12 months · updated {updated}", 32, 364, 10.5, 500, pal["ink3"])
     return doc.render()
 
 

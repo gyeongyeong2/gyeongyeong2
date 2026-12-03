@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import json
 
-from brand import ENGINE, MODES, PALETTES, ROOT, TILE, Doc, check_mark, chip, fmt
+from brand import ENGINE, MODES, PALETTES, ROOT, TILE, Doc, check_mark, fmt
 
 DATA = ROOT / "scripts" / "data"
 
@@ -26,9 +26,8 @@ SECTIONS = [
     ("about", "01", "PROFILE", "About", "Me"),
     ("expertise", "02", "CAPABILITIES", "Core", "Expertise"),
     ("projects", "03", "SELECTED WORK", "Featured", "Projects"),
-    ("education", "04", "BACKGROUND", "Education", ""),
-    ("stack", "05", "TOOLKIT", "Tech", "Stack"),
-    ("activity", "06", "LIVE DATA", "GitHub", "Activity"),
+    ("stack", "04", "TOOLKIT", "Tech", "Stack"),
+    ("activity", "05", "LIVE DATA", "GitHub", "Activity"),
 ]
 
 
@@ -266,7 +265,7 @@ def tech_tile(slug, name, source, key, simple, glyphs):
 TW, TH = 960, 300
 
 
-def thumb_frame(doc, pal, kicker, actual):
+def thumb_frame(doc, pal, kicker):
     bg = doc.linear([(0, pal["panel_top"], 1), (1, pal["panel_bottom"], 1)], x1=0, y1=0, x2=0.3, y2=1)
     clip = doc.clip_rect(0, 0, TW, TH, 22)
     grid = "".join(f"M{x} 0V{TH}" for x in range(40, TW, 40)) + "".join(f"M0 {y}H{TW}" for y in range(40, TH, 40))
@@ -277,13 +276,12 @@ def thumb_frame(doc, pal, kicker, actual):
         f'<rect x="32" y="28" width="30" height="5" rx="2.5" fill="{pal["accent"]}"/>'
     )
     doc.text(kicker, 32, 66, 17, 700, pal["ink2"], tracking=0.16)
-    chip(doc, TW - 32, 30, "ACTUAL DATA" if actual else "ILLUSTRATION", pal, actual, anchor="end", size=16)
 
 
 def thumb_lab(mode):
     pal = PALETTES[mode]
     doc = Doc(TW, TH, "Illustration: a development project's dated cash flows beside its build-out, from land to settlement")
-    thumb_frame(doc, pal, "SIMULATOR", False)
+    thumb_frame(doc, pal, "SIMULATOR")
     ink, acc = pal["ink"], pal["accent"]
     zero, scale = 186, 1.05
     bars = [-34, -58, -22, -16, -28, -30, -24, 18, 30, 44, 52, 60, 38, 70]
@@ -326,7 +324,7 @@ def _alert(cx, cy, pal):
 def thumb_verification(mode):
     pal = PALETTES[mode]
     doc = Doc(TW, TH, "Illustration: a filing traced to a ledger of figures with checks, an open conflict and a hashed source copy")
-    thumb_frame(doc, pal, "DATA PIPELINE", False)
+    thumb_frame(doc, pal, "DATA PIPELINE")
     ink, acc = pal["ink"], pal["accent"]
     for k in range(3):
         ox, oy = 36 + k * 10, 92 + k * 10
@@ -371,7 +369,7 @@ def thumb_agents(mode):
     pal = PALETTES[mode]
     doc = Doc(TW, TH, "Illustration: drafts from Codex, Claude Code and an imported Gemini draft registered with hashes, "
                       "then independently reviewed into one design")
-    thumb_frame(doc, pal, "ORCHESTRATION", False)
+    thumb_frame(doc, pal, "ORCHESTRATION")
     ink, acc = pal["ink"], pal["accent"]
     agents = [("Codex", "draft A"), ("Claude Code", "draft B"), ("Gemini", "draft C · imported")]
     for i, (name, tag) in enumerate(agents):

@@ -18,7 +18,7 @@ Light values are sampled from the banner: the navy title, the blue "Lab", the sk
 | `ink` | `#1B2A4B` | `#E6EDF7` | Titles, primary lines |
 | `ink2` | `#43557A` | `#B2C0D5` | Secondary text |
 | `ink3` | `#5A6984` | `#8392AA` | Captions, axes (5.5:1 on white) |
-| `accent` | `#4F80C2` | `#7FAAE3` | Accent words, chips, highlights |
+| `accent` | `#4F80C2` | `#7FAAE3` | Accent words and highlights |
 | `accent2` | `#8DB4E6` | `#4F80C2` | Secondary series, sky |
 | `sky` / `sky2` | `#DCE8F8` / `#EEF4FC` | `#1B2B48` / `#132036` | Bands, icon tiles |
 | `ivory` | `#F7F1E7` | `#EFE7D8` | Horizon gradient |
@@ -27,7 +27,6 @@ Light values are sampled from the banner: the navy title, the blue "Lab", the sk
 | `panel` | `#FFFFFF` | `#0F1A2D` | Card background |
 | `border` | `#D7E2F0` | `#25365A` | Card border |
 | `rule` | `#C9D7EA` | `#34496F` | Hairlines and dividers |
-| `chip` | `#3A69A8` | `#7FAAE3` | Filled status chips (5.6:1 with their text) |
 
 Tech Stack tiles use a single variant for both themes: navy gradient `#22385F` → `#172744`, border `#34507F`, ivory logo `#F3EEE4`, sky detail `#9CC0EC`.
 
@@ -47,22 +46,18 @@ Tech Stack tiles use a single variant for both themes: navy gradient `#22385F` �
 | Divider | 1000 × 28 | Rule with end ticks and a centred diamond |
 | Expertise icon | 80 × 80 | Rounded tile (radius 18), 2.2 stroke, shown at 52 px |
 | Tech Stack tile | 256 × 256 | Radius 56, logo on a 24-unit grid scaled to 136, shown at 48 px |
-| Project cover | 960 × 300 | Wide cover above each project card, radius 22, 40-unit grid, kicker and chip; title and text live in README |
+| Project cover | 960 × 300 | Wide cover above each project card, radius 22, 40-unit grid and a kicker; title and text live in README |
 | Activity skyline | 1000 × 380 | One building per week, Namsan tower marks today |
 | Footer | 1000 × 214 | Three skyline depths, Han River and a bridge |
 
-Full-width graphics use `width="100%"`. Each project card is its own one-cell table with the cover on top and the text below, so it reads in one column on phones, which avoids GitHub's zebra striping; list tables (expertise, education, Tech Stack) keep the striping on purpose. Text that must stay readable on a phone (card titles, project text) is HTML, not SVG.
+Full-width graphics use `width="100%"`. Each project card is its own one-cell table with the cover on top and the text below, so it reads in one column on phones, which avoids GitHub's zebra striping; list tables (expertise, Tech Stack) keep the striping on purpose. Text that must stay readable on a phone (card titles, project text) is HTML, not SVG.
 
-## Labelling real data
+## Real data and illustrations
 
-- **`ILLUSTRATION`** (outlined chip): explains a design. No real figures are implied.
-- **`ACTUAL DATA`** (filled chip): drawn from stored analysis output, with the source named in the graphic or the README.
-- **`ACTUAL SCREEN`**: an unedited capture of the running application.
-- **`LIVE DATA`** (filled chip): fetched from GitHub on a schedule.
-
-The same words appear as text under each thumbnail in the README, so the label stays readable when the image is small.
-
-The activity skyline never fills gaps or estimates. A week without public contributions is drawn as an empty lot, and the README states where most public contributions come from.
+- Project covers explain how each project works. They carry no figures; every number lives in the README text.
+- Screenshots are unedited captures of the running application on synthetic data.
+- The activity skyline is redrawn from the GitHub contribution calendar on a schedule. It never fills gaps or estimates: a week without public contributions is drawn as an empty lot.
+- Graphics carry no status badges or explanatory captions; the page stays quiet and the text says what is real.
 
 ## Light and dark mode
 

@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <sub><a href="#about">About</a> &nbsp;·&nbsp; <a href="#expertise">Expertise</a> &nbsp;·&nbsp; <a href="#projects">Projects</a> &nbsp;·&nbsp; <a href="#education">Education</a> &nbsp;·&nbsp; <a href="#stack">Tech Stack</a> &nbsp;·&nbsp; <a href="#activity">Activity</a></sub>
+  <sub><a href="#about">About</a> &nbsp;·&nbsp; <a href="#expertise">Expertise</a> &nbsp;·&nbsp; <a href="#projects">Projects</a> &nbsp;·&nbsp; <a href="#stack">Tech Stack</a> &nbsp;·&nbsp; <a href="#activity">Activity</a></sub>
 </p>
 
 <picture>
@@ -32,7 +32,7 @@ I work where **real estate development**, **real estate finance**, **research** 
 
 - **Development:** feasibility and demand–benefit analysis, planning and permitting, and the dated cash flows of a project from land to settlement.
 - **Capital:** project financing (PF), interest reserves and guarantees, which my simulator models to the won, and REIT disclosures traced to their sources.
-- **Evidence:** econometrics on market and disclosure data, with sources, checks and open issues recorded next to the results.
+- **Research:** econometrics on market and disclosure data, with sources, checks and open issues recorded next to the results.
 
 I set the questions, the accounting rules and the acceptance tests; AI coding agents (Codex, Claude Code) write much of the code. Results ship with their checks and their open issues.
 
@@ -107,8 +107,6 @@ I set the questions, the accounting rules and the acceptance tests; AI coding ag
 </picture>
 </h2>
 
-<sub>Each image is labeled: <b>ILLUSTRATION</b> explains a design; <b>ACTUAL SCREEN</b> is a capture of the running app.</sub>
-
 <table>
   <tr>
     <td>
@@ -117,18 +115,17 @@ I set the questions, the accounting rules and the acceptance tests; AI coding ag
         <img src="assets/projects/development-lab-light.svg" width="100%" alt="Illustration of a development project's dated cash flows beside its build-out, from land to settlement" />
       </picture>
       <h3>Real Estate Development Lab</h3>
-      <p><sub><b>ILLUSTRATION</b> &nbsp;·&nbsp; PRIVATE REPOSITORY · 2026 · WINDOWS DESKTOP APP</sub></p>
+      <p><sub>PRIVATE REPOSITORY · 2026 · WINDOWS DESKTOP APP</sub></p>
       <p><b>Problem.</b> Development finance is usually learned from static spreadsheets, where dates, loan draws and restricted cash blur together.</p>
       <p><b>Built.</b> A Korean-language Windows simulator: run a developer with ₩25, 50 or 100 bn of capital from site and permits through bridge and project-finance (PF) loans, construction draws, presales and VAT to special-purpose company (SPC) settlement, on real calendar dates. An integer-won ledger keeps scheduled vs. paid, limit vs. balance and restricted vs. available cash apart. Twelve product pilots run beside the apartment model.</p>
-      <p><b>Evidence.</b> v0.45.1 candidate: 1,420 engine tests re-run and passing on 3 Dec 2026, and 145 Qt UI tests passing in the project's hosted CI run. About 46k lines of application code plus 27k lines of tests. Windows x64 package checked on a hosted Windows Server 2025 runner (CI in the private repository).</p>
+      <p><b>Results.</b> v0.45.1 candidate: 1,420 engine tests re-run and passing on 3 Dec 2026, and 145 Qt UI tests passing in the project's hosted CI run. About 46k lines of application code plus 27k lines of tests. Windows x64 package checked on a hosted Windows Server 2025 runner (CI in the private repository).</p>
       <p><sub>Python 3.12 · PySide6 · SQLite · XlsxWriter · PyInstaller · pytest · GitHub Actions</sub></p>
       <details>
-        <summary><b>ACTUAL SCREENS</b> · Korean UI · synthetic experiments</summary>
+        <summary><b>Screenshots</b> · Korean UI · synthetic experiments</summary>
         <br />
         <img src="assets/projects/development-lab-screen.png" width="100%" alt="Actual v0.45.1 candidate screen of the Real Estate Development Lab: developer and SPC balances, project workflow, decision form and learning panel for a synthetic apartment experiment" />
-        <p><sub>v0.45.1 candidate, captured during a hosted Windows Server 2025 check</sub></p>
+        <br /><br />
         <img src="assets/projects/development-lab-ledger.png" width="100%" alt="Actual v0.43.0 screen of the Real Estate Development Lab: a PF interest-reserve ledger with dated integer-won entries for a synthetic apartment project" />
-        <p><sub>v0.43.0, PF interest-reserve ledger with dated integer-won entries</sub></p>
       </details>
     </td>
   </tr>
@@ -141,10 +138,10 @@ I set the questions, the accounting rules and the acceptance tests; AI coding ag
         <img src="assets/projects/financial-verification-light.svg" width="100%" alt="Illustration of a filing traced to a ledger of figures with checks, an open conflict and a hashed source copy" />
       </picture>
       <h3>Automated Financial Verification</h3>
-      <p><sub><b>ILLUSTRATION</b> &nbsp;·&nbsp; RESEARCH DATA PIPELINE · NOV 2026 · DART FILINGS AND IR REPORTS</sub></p>
+      <p><sub>RESEARCH DATA PIPELINE · NOV 2026 · DART FILINGS AND IR REPORTS</sub></p>
       <p><b>Problem.</b> Figures copied from filings mix reporting dates, consolidated and separate statements, and units, and the errors travel silently into research.</p>
       <p><b>Built.</b> A Python pipeline that links each REIT figure and portfolio record to its source ID, location, reporting date and statement basis. Two independently compiled datasets merge only where ticker, name, address, vehicle and holding period agree; disagreements stay in a conflict log.</p>
-      <p><b>Evidence.</b> 21 REITs · 63 total-asset values at three target dates · 471 asset records · 1,836 event records · 1,036 of 1,219 source records linked to a SHA-256-hashed local copy, most of the rest to a URL or filing number · 998 conflicts and gaps kept open · independent read-back QA passed.</p>
+      <p><b>Results.</b> 21 REITs · 63 total-asset values at three target dates · 471 asset records · 1,836 event records · 1,036 of 1,219 source records linked to a SHA-256-hashed local copy, most of the rest to a URL or filing number · 998 conflicts and gaps kept open · independent read-back QA passed.</p>
       <p><sub>Python (PyMuPDF, csv, hashlib) · DART · Codex</sub></p>
     </td>
   </tr>
@@ -157,10 +154,10 @@ I set the questions, the accounting rules and the acceptance tests; AI coding ag
         <img src="assets/projects/multi-agent-research-light.svg" width="100%" alt="Illustration of drafts from Codex, Claude Code and an imported Gemini draft registered with hashes, then independently reviewed into one design" />
       </picture>
       <h3>Multi-Agent Research System</h3>
-      <p><sub><b>ILLUSTRATION</b> &nbsp;·&nbsp; LOCAL TOOLING · NOV 2026 · PYTHON STANDARD LIBRARY</sub></p>
+      <p><sub>LOCAL TOOLING · NOV 2026 · PYTHON STANDARD LIBRARY</sub></p>
       <p><b>Problem.</b> Asking several AI models the same research question invites anchoring, silent failures and answers nobody can trace.</p>
       <p><b>Built.</b> Agent Bridge lets Codex dispatch Claude Code runs with tools, MCP servers and hooks disabled, logging model ID, exit code, usage and events for each request; Windows Job Objects clean up on timeout or cancel. A research exchange registers each draft and its prompt hash before any cross-reading. The Gemini draft is imported by hand.</p>
-      <p><b>Evidence.</b> 19 automated tests re-run and passing on 3 Dec 2026 · live runs logged 0 tools, 0 MCP servers and 0 tool calls · one validated run merged three drafts into a Seoul office research design under an independent reviewer.</p>
+      <p><b>Results.</b> 19 automated tests re-run and passing on 3 Dec 2026 · live runs logged 0 tools, 0 MCP servers and 0 tool calls · one validated run merged three drafts into a Seoul office research design under an independent reviewer.</p>
       <p><sub>Python 3.12 (standard library) · Claude Code CLI · Codex · Gemini (Antigravity) · unittest</sub></p>
     </td>
   </tr>
@@ -176,25 +173,6 @@ I set the questions, the accounting rules and the acceptance tests; AI coding ag
 | Nov 2026 | **Investor-letter archive** | 1,519 letters from 27 investment managers compiled into 37 volumes (13,758 pages), with 638 gaps and 52 uncertain items kept on an open list. |
 
 </details>
-
-<a name="education"></a>
-<h2>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/sections/education-dark.svg" />
-  <img src="assets/sections/education-light.svg" width="720" alt="Education" />
-</picture>
-</h2>
-
-<table>
-  <tr>
-    <td width="24%" valign="top"><b>2024&nbsp;–&nbsp;2027</b><br /><sub>expected Feb 2027</sub></td>
-    <td valign="top"><b>M.S. in Real Estate</b> · Konkuk University, Graduate School<br />Graduate research on demand and benefit estimation for public development feasibility studies; team project on project-REIT cases and financing.</td>
-  </tr>
-  <tr>
-    <td valign="top"><b>2016&nbsp;–&nbsp;2022</b></td>
-    <td valign="top"><b>B.S. in Urban Engineering</b> · Gyeongsang National University<br />Korea Planning Association President's Award (2022).</td>
-  </tr>
-</table>
 
 <a name="stack"></a>
 <h2>
@@ -253,8 +231,6 @@ I set the questions, the accounting rules and the acceptance tests; AI coding ag
   </tr>
 </table>
 
-<sub><b>Finance</b> Excel, financial modeling, DART filings · <b>Research</b> EViews, Stata, econometric methods, Gephi · <b>Data Analytics</b> Python, pandas, NumPy, SQL/SQLite · <b>Spatial Analysis</b> QGIS, public GIS data, AutoCAD · <b>Software</b> VS Code, Git, GitHub Actions, Qt for Python, pytest · <b>AI Systems</b> OpenAI Codex, Claude Code, Gemini</sub>
-
 <a name="activity"></a>
 <h2>
 <picture>
@@ -268,8 +244,6 @@ I set the questions, the accounting rules and the acceptance tests; AI coding ag
   <img src="assets/activity/skyline-light.svg" width="100%" alt="GitHub activity skyline drawn from the public contribution calendar: one building per week, refreshed daily" />
 </picture>
 
-<sub>Most public contributions so far come from the scheduled briefing routine listed under More work. Simulator work lives in a private repository and is not counted here.</sub>
-
 <br />
 <br />
 
@@ -277,7 +251,3 @@ I set the questions, the accounting rules and the acceptance tests; AI coding ag
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner/footer-dark.svg" />
   <img src="assets/banner/footer-light.svg" width="100%" alt="" />
 </picture>
-
-<p align="center">
-  <sub>Graphics are generated in this repository with Python and committed as SVG · <a href="docs/DESIGN_SYSTEM.md">Design system</a> · <a href="docs/MAINTENANCE.md">Maintenance</a></sub>
-</p>
