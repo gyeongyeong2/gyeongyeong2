@@ -206,14 +206,14 @@ I set the questions, the accounting rules and the acceptance tests; AI coding ag
 
 <table>
   <tr>
-    <td align="center" width="13%"><b>Finance</b></td>
-    <td width="37%">
+    <td align="center"><b>Finance</b></td>
+    <td>
       <img src="assets/icons/stack/excel.svg" width="48" height="48" alt="Microsoft Excel" title="Microsoft Excel" />
       <img src="assets/icons/stack/financial-modeling.svg" width="48" height="48" alt="Financial modeling" title="Financial modeling: PF and development cash flows" />
       <img src="assets/icons/stack/dart.svg" width="48" height="48" alt="DART disclosure analysis" title="DART disclosure analysis" />
     </td>
-    <td align="center" width="13%"><b>Research</b></td>
-    <td width="37%">
+    <td align="center"><b>Research</b></td>
+    <td>
       <img src="assets/icons/stack/eviews.svg" width="48" height="48" alt="EViews" title="EViews" />
       <img src="assets/icons/stack/stata.svg" width="48" height="48" alt="Stata" title="Stata" />
       <img src="assets/icons/stack/econometrics.svg" width="48" height="48" alt="Econometric methods" title="Econometric methods" />
