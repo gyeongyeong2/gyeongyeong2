@@ -4,14 +4,19 @@
   Edit the generators, not the SVG output.
 -->
 
-<h1 align="center">The Development Lab</h1>
+<h1 align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sections/masthead-dark.svg" />
+  <img src="assets/sections/masthead-light.svg" width="720" alt="The Development Lab" />
+</picture>
+</h1>
 
 <p align="center">
   <b>Real estate development, finance and research, with AI tools built to trace figures back to their sources.</b>
 </p>
 
 <p align="center">
-  <sub><a href="#about">About</a> &nbsp;·&nbsp; <a href="#expertise">Expertise</a> &nbsp;·&nbsp; <a href="#projects">Projects</a> &nbsp;·&nbsp; <a href="#stack">Tech Stack</a> &nbsp;·&nbsp; <a href="#activity">Activity</a></sub>
+  <sub><a href="#about">About</a> &nbsp;·&nbsp; <a href="#expertise">Expertise</a> &nbsp;·&nbsp; <a href="#projects">Projects</a> &nbsp;·&nbsp; <a href="#method">Method</a> &nbsp;·&nbsp; <a href="#stack">Tech Stack</a> &nbsp;·&nbsp; <a href="#activity">Activity</a></sub>
 </p>
 
 <picture>
@@ -115,10 +120,42 @@ I set the questions, the accounting rules and the acceptance tests; AI coding ag
       </picture>
       <h3>Real Estate Development Lab</h3>
       <p><sub>PRIVATE REPOSITORY · 2026 · WINDOWS DESKTOP APP</sub></p>
+      <p>
+        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures/development-lab-tests-dark.svg" /><img src="assets/figures/development-lab-tests-light.svg" width="136" height="64" alt="1,565 automated tests" /></picture>
+        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures/development-lab-product-pilots-dark.svg" /><img src="assets/figures/development-lab-product-pilots-light.svg" width="136" height="64" alt="12 product pilots" /></picture>
+        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures/development-lab-sources-dark.svg" /><img src="assets/figures/development-lab-sources-light.svg" width="136" height="64" alt="228 source entries" /></picture>
+        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures/development-lab-app-code-dark.svg" /><img src="assets/figures/development-lab-app-code-light.svg" width="136" height="64" alt="46k app code lines" /></picture>
+      </p>
       <p><b>Problem.</b> Development finance is usually learned from static spreadsheets, where dates, loan draws and restricted cash blur together.</p>
-      <p><b>Built.</b> A Korean-language Windows simulator: run a developer with ₩25, 50 or 100 bn of capital from site and permits through bridge and project-finance (PF) loans, construction draws, presales and VAT to special-purpose company (SPC) settlement, on real calendar dates. An integer-won ledger keeps scheduled vs. paid, limit vs. balance and restricted vs. available cash apart. Twelve product pilots run beside the apartment model.</p>
-      <p><b>Results.</b> v0.45.1 candidate: 1,420 engine tests re-run and passing on 3 Dec 2026, and 145 Qt UI tests passing in the project's hosted CI run. About 46k lines of application code plus 27k lines of tests. Windows x64 package checked on a hosted Windows Server 2025 runner (CI in the private repository).</p>
+      <p><b>Built.</b> A Korean-language Windows simulator: run a developer with ₩25, 50 or 100 bn of capital from site and permits through bridge and project-finance (PF) loans, construction draws, presales and VAT to special-purpose company (SPC) settlement, on real calendar dates. An integer-won ledger keeps scheduled vs. paid, limit vs. balance and restricted vs. available cash apart. Twelve product pilots run beside the apartment model: office, logistics centre, data centre, hotel, mixed-use, redevelopment, officetel, knowledge-industry centre, retail centre, urban development, public-tender development and distressed PF/NPL.</p>
+      <p><b>Results.</b> v0.45.1 candidate: 1,565 automated tests, made up of 1,420 calculation and state tests, re-run and passing on 6 Dec 2026, and 145 Qt UI tests. An evidence ledger holds 228 source entries, each marked with a status such as verified, assumed or unknown. About 46k lines of application code plus 27k lines of tests. Windows x64 package checked on hosted Windows Server 2025 runners (CI in the private repository).</p>
+      <p><b>Next.</b> Code signing and update checks on other Windows installs, per-contract instalment schedules, and a review by practitioners, which has not been done yet.</p>
       <p><sub>Python 3.12 · PySide6 · SQLite · XlsxWriter · PyInstaller · pytest · GitHub Actions</sub></p>
+      <details>
+        <summary><b>How it works</b> · decide, post, save, report, package</summary>
+        <br />
+        <ol>
+          <li><b>Decide.</b> Each decision is previewed with its dated effects before anything is posted. Time moves only when a decision is confirmed.</li>
+          <li><b>Post.</b> A confirmed decision posts dated entries, in integer won, to the ledgers of the project company (SPC) and the developer.</li>
+          <li><b>Save.</b> Every confirmed decision is stored with its ID and a full state snapshot as a new SQLite revision, so a run can be reopened, forked, backed up and restored.</li>
+          <li><b>Report.</b> Read-only reports and analyses, including project and equity IRR and NPV, export to CSV and Excel.</li>
+          <li><b>Package.</b> The Windows x64 package is built on one hosted runner and reopened on a second, fresh runner, where file hashes, save, backup and restore are checked.</li>
+        </ol>
+      </details>
+      <details>
+        <summary><b>Model scope</b> · apartment model</summary>
+        <br />
+        <ul>
+          <li><b>Land and permits.</b> Land contract and acquisition tax; business-plan approval with supplement requests.</li>
+          <li><b>Bridge and PF.</b> A bridge loan capped at 75% of the land price and refinanced by the main PF; senior and junior tranches under a loan-to-cost cap with a 25% equity floor; an optional floating senior rate on the 91-day CD.</li>
+          <li><b>Interest.</b> ACT/365 accrual, with prepaid bridge interest, a funded interest reserve and interest-purpose draws kept apart.</li>
+          <li><b>Sales.</b> Presale contracts and instalments, buyer interim loans, and cancellation with refund.</li>
+          <li><b>Construction.</b> Certified progress at 25, 50, 75 and 100%, trust-controlled disbursement, contractor distress and step-in completion.</li>
+          <li><b>Tax.</b> VAT with the exemption for homes of 85 m² or less, input-tax allocation and refunds.</li>
+          <li><b>Guarantees and distress.</b> Sale-guarantee claims; rehabilitation, bankruptcy and liquidation of the SPC.</li>
+          <li><b>Returns.</b> Project and equity IRR, and NPV at a 10% hurdle rate.</li>
+        </ul>
+      </details>
       <details>
         <summary><b>Screenshots</b> · Korean UI · synthetic experiments</summary>
         <br />
@@ -138,6 +175,12 @@ I set the questions, the accounting rules and the acceptance tests; AI coding ag
       </picture>
       <h3>Automated Financial Verification</h3>
       <p><sub>RESEARCH DATA PIPELINE · NOV 2026 · DART FILINGS AND IR REPORTS</sub></p>
+      <p>
+        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures/financial-verification-reits-dark.svg" /><img src="assets/figures/financial-verification-reits-light.svg" width="136" height="64" alt="21 listed reits" /></picture>
+        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures/financial-verification-asset-records-dark.svg" /><img src="assets/figures/financial-verification-asset-records-light.svg" width="136" height="64" alt="471 asset records" /></picture>
+        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures/financial-verification-event-records-dark.svg" /><img src="assets/figures/financial-verification-event-records-light.svg" width="136" height="64" alt="1,836 event records" /></picture>
+        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures/financial-verification-open-items-dark.svg" /><img src="assets/figures/financial-verification-open-items-light.svg" width="136" height="64" alt="998 open items" /></picture>
+      </p>
       <p><b>Problem.</b> Figures copied from filings mix reporting dates, consolidated and separate statements, and units, and the errors travel silently into research.</p>
       <p><b>Built.</b> A Python pipeline that links each REIT figure and portfolio record to its source ID, location, reporting date and statement basis. Two independently compiled datasets merge only where ticker, name, address, vehicle and holding period agree; disagreements stay in a conflict log.</p>
       <p><b>Results.</b> 21 REITs · 63 total-asset values at three target dates · 471 asset records · 1,836 event records · 1,036 of 1,219 source records linked to a SHA-256-hashed local copy, most of the rest to a URL or filing number · 998 conflicts and gaps kept open · independent read-back QA passed.</p>
@@ -154,9 +197,15 @@ I set the questions, the accounting rules and the acceptance tests; AI coding ag
       </picture>
       <h3>Multi-Agent Research System</h3>
       <p><sub>LOCAL TOOLING · NOV 2026 · PYTHON STANDARD LIBRARY</sub></p>
+      <p>
+        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures/multi-agent-research-tests-dark.svg" /><img src="assets/figures/multi-agent-research-tests-light.svg" width="136" height="64" alt="19 automated tests" /></picture>
+        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures/multi-agent-research-requests-dark.svg" /><img src="assets/figures/multi-agent-research-requests-light.svg" width="136" height="64" alt="15 logged requests" /></picture>
+        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures/multi-agent-research-tool-calls-dark.svg" /><img src="assets/figures/multi-agent-research-tool-calls-light.svg" width="136" height="64" alt="0 tool calls" /></picture>
+        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/figures/multi-agent-research-drafts-dark.svg" /><img src="assets/figures/multi-agent-research-drafts-light.svg" width="136" height="64" alt="3 drafts merged" /></picture>
+      </p>
       <p><b>Problem.</b> Asking several AI models the same research question invites anchoring, silent failures and answers nobody can trace.</p>
       <p><b>Built.</b> Agent Bridge lets Codex dispatch Claude Code runs with tools, MCP servers and hooks disabled, logging model ID, exit code, usage and events for each request; Windows Job Objects clean up on timeout or cancel. A research exchange registers each draft and its prompt hash before any cross-reading. The Gemini draft is imported by hand.</p>
-      <p><b>Results.</b> 19 automated tests re-run and passing on 3 Dec 2026 · live runs logged 0 tools, 0 MCP servers and 0 tool calls · one validated run merged three drafts into a Seoul office research design under an independent reviewer.</p>
+      <p><b>Results.</b> 19 automated tests re-run and passing on 3 Dec 2026 · 15 requests logged with their outcome, failures included · live runs logged 0 tools, 0 MCP servers and 0 tool calls · one validated run merged three drafts into a Seoul office research design under an independent reviewer.</p>
       <p><sub>Python 3.12 (standard library) · Claude Code CLI · Codex · Gemini (Antigravity) · unittest</sub></p>
     </td>
   </tr>
@@ -172,6 +221,69 @@ I set the questions, the accounting rules and the acceptance tests; AI coding ag
 | Nov 2026 | **Investor-letter archive** | 1,519 letters from 27 investment managers compiled into 37 volumes (13,758 pages), with 638 gaps and 52 uncertain items kept on an open list. |
 
 </details>
+
+<a name="method"></a>
+<h2>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sections/method-dark.svg" />
+  <img src="assets/sections/method-light.svg" width="720" alt="How I work" />
+</picture>
+</h2>
+
+<table>
+  <tr>
+    <td width="76" align="center" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/icons/method-trace-dark.svg" />
+        <img src="assets/icons/method-trace-light.svg" width="52" height="52" alt="" />
+      </picture>
+    </td>
+    <td valign="top">
+      <b>Every figure has a source</b><br />
+      <sub>TRACEABILITY</sub><br />
+      Each number carries its source, reporting date and statement basis. When two sources disagree, the conflict stays on an open list instead of being averaged away. Model assumptions are tracked the same way, marked as assumed or unknown until they are verified.
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/icons/method-ledger-dark.svg" />
+        <img src="assets/icons/method-ledger-light.svg" width="52" height="52" alt="" />
+      </picture>
+    </td>
+    <td valign="top">
+      <b>Money is exact</b><br />
+      <sub>LEDGER</sub><br />
+      Amounts are integer won. Scheduled and paid amounts, loan limits and balances, and restricted and available cash are separate ledger states, never one blended figure.
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/icons/method-tests-dark.svg" />
+        <img src="assets/icons/method-tests-light.svg" width="52" height="52" alt="" />
+      </picture>
+    </td>
+    <td valign="top">
+      <b>Tests come before the interface</b><br />
+      <sub>VERIFICATION</sub><br />
+      Calculation and state tests run first, and interface tests follow when the interface changes. A Windows package is built on one hosted runner and reopened on a fresh one, where file hashes, save, backup and restore are checked.
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/icons/method-audit-dark.svg" />
+        <img src="assets/icons/method-audit-light.svg" width="52" height="52" alt="" />
+      </picture>
+    </td>
+    <td valign="top">
+      <b>AI works under audit</b><br />
+      <sub>AGENTS</sub><br />
+      AI agents write code against my questions, rules and acceptance tests. Model runs are logged with model ID and usage, drafts are registered by hash before any cross-reading, and merged work passes an independent review.
+    </td>
+  </tr>
+</table>
 
 <a name="stack"></a>
 <h2>

@@ -3,8 +3,9 @@
     python scripts/build_assets.py
 
 Outputs (light and dark variants unless noted):
-  assets/sections/      section headers and the divider
-  assets/icons/         expertise icons; icons/stack/ holds the Tech Stack tiles (single variant)
+  assets/sections/      masthead, section headers and the divider
+  assets/icons/         expertise and method icons; icons/stack/ holds the Tech Stack tiles (single variant)
+  assets/figures/       key-figure tiles for the project cards (numbers from scripts/data/figures.json)
   assets/projects/      project thumbnails
   assets/banner/        city skyline footer
 
@@ -30,8 +31,9 @@ SECTIONS = [
     ("about", "01", "PROFILE", "About", "Me"),
     ("expertise", "02", "CAPABILITIES", "Core", "Expertise"),
     ("projects", "03", "SELECTED WORK", "Featured", "Projects"),
-    ("stack", "04", "TOOLKIT", "Tech", "Stack"),
-    ("activity", "05", "LIVE DATA", "GitHub", "Activity"),
+    ("method", "04", "METHOD", "How I", "Work"),
+    ("stack", "05", "TOOLKIT", "Tech", "Stack"),
+    ("activity", "06", "LIVE DATA", "GitHub", "Activity"),
 ]
 
 
@@ -60,6 +62,22 @@ def divider(mode):
         f'<circle cx="486" cy="14" r="1.6" fill="{pal["accent2"]}"/><circle cx="514" cy="14" r="1.6" fill="{pal["accent2"]}"/>'
     )
     return doc.save(f"sections/divider-{mode}.svg")
+
+
+def masthead(mode):
+    """Text-only title placed inside the <h1>. It holds the top of the page until the owner
+    adds the approved banner image; it never imitates the banner artwork."""
+    pal = PALETTES[mode]
+    doc = Doc(720, 126, "The Development Lab")
+    doc.add(f'<rect x="343" y="4" width="34" height="4" rx="2" fill="{pal["accent"]}"/>')
+    runs = []
+    for i, word in enumerate(["REAL ESTATE", "CAPITAL", "DATA", "AI"]):
+        if i:
+            runs.append(("   ·   ", 600, pal["accent"]))
+        runs.append((word, 600, pal["ink2"]))
+    doc.rich(runs, 360, 38, 14.5, tracking=0.2, anchor="middle")
+    doc.rich([("The Development ", 700, pal["ink"]), ("Lab", 700, pal["accent"])], 360, 104, 62, anchor="middle")
+    return doc.save(f"sections/masthead-{mode}.svg")
 
 
 # ---------------------------------------------------------------------------
@@ -128,14 +146,89 @@ EXPERTISE = [
 ]
 
 
-def expertise_icon(slug, title, icon, mode):
+def icon_trace(pal):
+    s, a = pal["ink"], pal["accent"]
+    return (
+        f'<rect x="14" y="14" width="32" height="42" rx="3.5" fill="{pal["panel"]}" stroke="{s}" stroke-width="2.2"/>'
+        f'<path d="M20.5 24h19M20.5 31h14M20.5 45h16" stroke="{s}" stroke-width="1.6" stroke-linecap="round"/>'
+        f'<rect x="19" y="35" width="22" height="6" rx="3" fill="{a}"/>'
+        f'<path d="M41 38C52 38 50 52 57 56" fill="none" stroke="{a}" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 4.2"/>'
+        f'<circle cx="60" cy="58" r="8.5" fill="{a}" fill-opacity="0.18" stroke="{s}" stroke-width="2.2"/>'
+        + check_mark(60, 58, 10, pal["green"], 2.2)
+    )
+
+
+def icon_ledger(pal):
+    s, a = pal["ink"], pal["accent"]
+    return (
+        f'<rect x="13" y="15" width="54" height="50" rx="4.5" fill="{pal["panel"]}" stroke="{s}" stroke-width="2.2"/>'
+        f'<path d="M13 28.5H67M41 28.5V65" stroke="{s}" stroke-width="1.8"/>'
+        f'<path d="M20 22h12M48 22h12" stroke="{a}" stroke-width="2.4" stroke-linecap="round"/>'
+        f'<path d="M20 37h14M20 46h10M20 55h13" stroke="{s}" stroke-width="1.7" stroke-linecap="round"/>'
+        f'<path d="M51 37h10M47 46h14" stroke="{s}" stroke-width="1.7" stroke-linecap="round"/>'
+        f'<rect x="46" y="51.5" width="16" height="7" rx="3.5" fill="{pal["sand"]}"/>'
+    )
+
+
+def icon_tests(pal):
+    s = pal["ink"]
+    rows = ""
+    for y, width, done in [(24, 26, True), (40, 20, True), (56, 24, False)]:
+        rows += (f'<rect x="15" y="{y - 7}" width="14" height="14" rx="3.5" fill="{pal["panel"]}" stroke="{s}" stroke-width="2"/>'
+                 f'<path d="M37 {y}h{width}" stroke="{s}" stroke-width="2.2" stroke-linecap="round"/>')
+        if done:
+            rows += check_mark(22, y, 10, pal["green"], 2.2)
+        else:
+            rows += f'<circle cx="22" cy="{y}" r="2" fill="{pal["accent"]}"/>'
+    return rows
+
+
+def icon_audit(pal):
+    s, a = pal["ink"], pal["accent"]
+    return (
+        f'<rect x="12" y="16" width="46" height="36" rx="5" fill="{pal["panel"]}" stroke="{s}" stroke-width="2.2"/>'
+        f'<path d="M12 26H58" stroke="{s}" stroke-width="1.6"/>'
+        f'<path d="M19 33l6 5-6 5" fill="none" stroke="{a}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+        f'<path d="M30 43h9" stroke="{s}" stroke-width="2" stroke-linecap="round"/>'
+        f'<circle cx="54" cy="52" r="11" fill="{pal["sky2"]}" stroke="{s}" stroke-width="2.2"/>'
+        f'<path d="M62 60l7 7" stroke="{s}" stroke-width="3.2" stroke-linecap="round"/>'
+        + check_mark(54, 52, 12, pal["green"], 2.4)
+    )
+
+
+METHOD = [
+    ("trace", "Every figure has a source", icon_trace),
+    ("ledger", "Money is exact", icon_ledger),
+    ("tests", "Tests come before the interface", icon_tests),
+    ("audit", "AI works under audit", icon_audit),
+]
+
+
+def icon_tile(prefix, slug, title, icon, mode):
     pal = PALETTES[mode]
     doc = Doc(80, 80, title)
     doc.add(
         f'<rect x="0.7" y="0.7" width="78.6" height="78.6" rx="18" fill="{pal["sky2"]}" stroke="{pal["border"]}" stroke-width="1.4"/>'
         f'{icon(pal)}'
     )
-    return doc.save(f"icons/expertise-{slug}-{mode}.svg")
+    return doc.save(f"icons/{prefix}-{slug}-{mode}.svg")
+
+
+# ---------------------------------------------------------------------------
+# Key-figure tiles: one small card per number, so they wrap on phones and stay readable.
+# The numbers live in scripts/data/figures.json; check_readme.py confirms that the README
+# text states each of them.
+# ---------------------------------------------------------------------------
+def figure_tile(project, slug, value, label, mode):
+    pal = PALETTES[mode]
+    doc = Doc(204, 96, f"{value} {label.lower()}")
+    doc.add(
+        f'<rect x="0.75" y="0.75" width="202.5" height="94.5" rx="14" fill="{pal["panel"]}" stroke="{pal["border"]}" stroke-width="1.5"/>'
+        f'<rect x="18" y="17" width="20" height="3.5" rx="1.75" fill="{pal["accent"]}"/>'
+    )
+    doc.text(value, 17, 58, 34, 700, pal["ink"])
+    doc.text(label, 18, 79, 13, 600, pal["ink3"], tracking=0.1)
+    return doc.save(f"figures/{project}-{slug}-{mode}.svg")
 
 
 # ---------------------------------------------------------------------------
@@ -535,12 +628,19 @@ def main():
     written = []
     simple = json.loads((DATA / "simple_icons.json").read_text(encoding="utf-8"))
     glyphs = custom_glyphs()
+    figures_data = json.loads((DATA / "figures.json").read_text(encoding="utf-8"))
     for mode in MODES:
         for slug, num, kicker, main_word, accent in SECTIONS:
             written.append(section_header(slug, num, kicker, main_word, accent, mode))
         written.append(divider(mode))
+        written.append(masthead(mode))
         for slug, title, icon in EXPERTISE:
-            written.append(expertise_icon(slug, title, icon, mode))
+            written.append(icon_tile("expertise", slug, title, icon, mode))
+        for slug, title, icon in METHOD:
+            written.append(icon_tile("method", slug, title, icon, mode))
+        for project, figures in figures_data.items():
+            for figure in figures:
+                written.append(figure_tile(project, figure["slug"], figure["value"], figure["label"], mode))
         written.append(thumb_lab(mode))
         written.append(thumb_verification(mode))
         written.append(thumb_agents(mode))

@@ -1,0 +1,20 @@
+{
+  "development-lab": [
+    {"slug": "tests", "value": "1,565", "label": "AUTOMATED TESTS", "text": "1,565 automated tests"},
+    {"slug": "product-pilots", "value": "12", "label": "PRODUCT PILOTS", "text": "Twelve product pilots"},
+    {"slug": "sources", "value": "228", "label": "SOURCE ENTRIES", "text": "228 source entries"},
+    {"slug": "app-code", "value": "46k", "label": "APP CODE LINES", "text": "46k lines of application code"}
+  ],
+  "financial-verification": [
+    {"slug": "reits", "value": "21", "label": "LISTED REITS", "text": "21 REITs"},
+    {"slug": "asset-records", "value": "471", "label": "ASSET RECORDS", "text": "471 asset records"},
+    {"slug": "event-records", "value": "1,836", "label": "EVENT RECORDS", "text": "1,836 event records"},
+    {"slug": "open-items", "value": "998", "label": "OPEN ITEMS", "text": "998 conflicts and gaps kept open"}
+  ],
+  "multi-agent-research": [
+    {"slug": "tests", "value": "19", "label": "AUTOMATED TESTS", "text": "19 automated tests"},
+    {"slug": "requests", "value": "15", "label": "LOGGED REQUESTS", "text": "15 requests logged"},
+    {"slug": "tool-calls", "value": "0", "label": "TOOL CALLS", "text": "0 tool calls"},
+    {"slug": "drafts", "value": "3", "label": "DRAFTS MERGED", "text": "merged three drafts"}
+  ]
+}

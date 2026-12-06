@@ -5,8 +5,9 @@
 ```
 README.md                      profile page
 assets/banner/                 skyline footer; the approved hero banner goes here as banner.png (do not edit)
-assets/sections/               section headers and divider
-assets/icons/                  expertise icons; icons/stack/ holds the Tech Stack tiles
+assets/sections/               masthead, section headers and divider
+assets/icons/                  expertise and method icons; icons/stack/ holds the Tech Stack tiles
+assets/figures/                key-figure tiles shown in the project cards
 assets/projects/               project covers and the app screens
 assets/activity/               activity skyline and its data snapshot
 scripts/brand.py               design tokens, text outlining, SVG helpers
@@ -14,7 +15,7 @@ scripts/build_assets.py        builds every static graphic
 scripts/update_activity.py     fetches contributions and draws the skyline
 scripts/check_readme.py        pre-publish checks
 scripts/vendor_icons.py        refreshes the vendored Simple Icons paths
-scripts/data/                  vendored Simple Icons paths
+scripts/data/                  vendored Simple Icons paths; figures.json holds the key-figure tiles
 scripts/fonts/                 Plus Jakarta Sans (OFL)
 .github/workflows/activity.yml daily skyline refresh
 ```
@@ -35,6 +36,7 @@ python -m venv .venv
 | Add or remove a Tech Stack tool | `TECH` in `build_assets.py`, plus `SLUGS` in `vendor_icons.py` for a Simple Icons logo. The logo takes its Simple Icons colour; add a `LOGO_FILLS` entry only for a multi-colour logo or one too dark for the navy tile | `python scripts/vendor_icons.py`, `python scripts/build_assets.py`, then add the `<img>` to the table |
 | Change a Tech Stack logo's colours | `LOGO_FILLS` (brand logos) or `custom_glyphs` (original pictograms) in `build_assets.py` | `python scripts/build_assets.py` |
 | Add a project | A `thumb_*` function in `build_assets.py` and a card in `README.md` | `python scripts/build_assets.py` |
+| Change a project number | The sentence in `README.md` and the matching entry in `scripts/data/figures.json` (`value` is what the tile shows, `text` is the README phrase that states it) | `python scripts/build_assets.py`, then `python scripts/check_readme.py`, which fails if a tile shows a number the text does not state |
 | Refresh the activity graphic now | none | `python scripts/update_activity.py`, or run the workflow by hand |
 
 Edit the generators, never the generated SVG. A rebuild overwrites hand edits.
@@ -59,11 +61,11 @@ GitHub can disable scheduled workflows in a public repository after 60 days with
 | `assets/projects/development-lab-screen.png` | v0.45.1 candidate, captured by the project's hosted Windows Server 2025 check on a synthetic experiment | Actual screen |
 | `assets/projects/development-lab-ledger.png` | v0.43.0 smoke test, PF interest-reserve ledger of a synthetic project | Actual screen |
 
-Project figures in the README were checked on 3 Dec 2026 against the project records, and test counts were re-run locally. Update this date when a figure changes.
+Project figures in the README were checked on 6 Dec 2026 against the project records. The date beside a test count in the README is the day that count was last re-run locally. Update this date when a figure changes.
 
 ## Before publishing
 
-1. To add the hero banner, save the approved original unchanged as `assets/banner/banner.png` and replace the text title at the top of `README.md` with `<img src="assets/banner/banner.png" width="100%" alt="…" />`. `check_readme.py` fails when README points to a missing image.
+1. To add the hero banner, save the approved original unchanged as `assets/banner/banner.png` and replace the masthead `<picture>` inside the `<h1>` at the top of `README.md` with `<img src="assets/banner/banner.png" width="100%" alt="…" />`. `check_readme.py` fails when README points to a missing image.
 2. `python scripts/build_assets.py`
 3. `python scripts/update_activity.py`
 4. `python scripts/check_readme.py --online`

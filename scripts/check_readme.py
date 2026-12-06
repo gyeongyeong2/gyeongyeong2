@@ -4,12 +4,14 @@
     python scripts/check_readme.py --online   # also request external links
 
 Fails (exit code 1) on: missing files, images without alt text, <picture>
-blocks without both theme variants, malformed SVG, external or scripted
-content inside SVG, absolute local paths, and files over the size budget.
+blocks without both theme variants, key-figure tiles whose number the README
+text does not state, malformed SVG, external or scripted content inside SVG,
+absolute local paths, and files over the size budget.
 """
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 import urllib.request
@@ -59,6 +61,15 @@ def main() -> int:
 
     if LOCAL_PATH.search(text):
         errors.append("README contains an absolute local path")
+
+    # A key-figure tile may only show a number that the README text also states.
+    figures = ROOT / "scripts" / "data" / "figures.json"
+    if figures.is_file():
+        for project, items in json.loads(figures.read_text(encoding="utf-8")).items():
+            for item in items:
+                if item["text"] not in text:
+                    errors.append(f"figure tile {project}/{item['slug']} shows {item['value']} "
+                                  f"but README does not say {item['text']!r}")
 
     total = 0
     for path in sorted((ROOT / "assets").rglob("*")):
